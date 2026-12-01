@@ -110,6 +110,9 @@
   .historyrow .cur{color:var(--good);font-weight:700}
   .footer{position:fixed;bottom:0;left:0;right:0;padding:12px max(18px,env(safe-area-inset-left)) calc(12px + env(safe-area-inset-bottom));background:linear-gradient(180deg,transparent,var(--bg) 35%);display:flex;justify-content:center;z-index:9}
   .footer button{width:min(900px,100%);padding:15px;font-size:1.05rem;border-radius:15px;min-height:52px}
+  .bootwarn{display:none;margin:0 0 16px;background:var(--panel2);border:1px solid var(--warn);color:var(--ink);padding:12px 15px;border-radius:12px;font-size:.92rem}
+  .bootwarn.show{display:block}
+  .bootwarn b{color:var(--warn)}
   .toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:var(--panel2);border:1px solid var(--line);color:var(--ink);padding:10px 15px;border-radius:12px;z-index:20;display:none;max-width:calc(100vw - 32px);text-align:center;box-shadow:var(--shadow)}
   .toast.show{display:block}
   .smallmuted{font-size:.78rem;color:var(--muted)}
@@ -136,6 +139,7 @@
 </head>
 <body>
 <main>
+  <div class="bootwarn" id="bootWarn" role="alert"><b>Heads up:</b> the interactive engine didn't start in this copy, so the keyboard and exercise below are in read-only recovery mode and the microphone won't work. Close this page and reopen the app to load a fresh copy.</div>
   <header>
     <div class="brand">
       <div class="logo" aria-hidden="true">♬</div>
@@ -166,7 +170,7 @@
       </section>
 
       <section class="panel" id="practicePanel">
-        <div class="panel-head"><h2>Practice session</h2><span class="sub" id="songLabel">Ode to Joy</span></div>
+        <div class="panel-head"><h2>Practice session</h2><span class="sub" id="songLabel">Ode to Joy · melody</span></div>
         <div class="controlrow" style="margin-bottom:12px">
           <div class="selectwide flex">
             <select id="preset" aria-label="Exercise preset">
@@ -240,7 +244,7 @@
         <div class="metrics">
           <div class="metric"><strong id="confidence">—</strong><small>Confidence</small></div>
           <div class="metric"><strong id="cents">—</strong><small>Deviation</small></div>
-          <div class="metric"><strong id="target">—</strong><small>Target</small></div>
+          <div class="metric"><strong id="target">E4</strong><small>Target</small></div>
         </div>
       </section>
 
@@ -259,7 +263,32 @@
           </div>
         </div>
         <div id="keyboardWrap">
-          <div class="keyboard" id="keyboard" style="margin-top:10px"></div>
+          <div class="keyboard" id="keyboard" style="margin-top:10px">
+          <button type="button" class="whitekey" data-midi="48" aria-label="Play C3">C3</button>
+          <button type="button" class="whitekey" data-midi="50" aria-label="Play D3">D3</button>
+          <button type="button" class="whitekey" data-midi="52" aria-label="Play E3">E3</button>
+          <button type="button" class="whitekey" data-midi="53" aria-label="Play F3">F3</button>
+          <button type="button" class="whitekey" data-midi="55" aria-label="Play G3">G3</button>
+          <button type="button" class="whitekey" data-midi="57" aria-label="Play A3">A3</button>
+          <button type="button" class="whitekey" data-midi="59" aria-label="Play B3">B3</button>
+          <button type="button" class="whitekey" data-midi="60" aria-label="Play C4">C4</button>
+          <button type="button" class="whitekey" data-midi="62" aria-label="Play D4">D4</button>
+          <button type="button" class="whitekey target" data-midi="64" aria-label="Play E4">E4</button>
+          <button type="button" class="whitekey" data-midi="65" aria-label="Play F4">F4</button>
+          <button type="button" class="whitekey" data-midi="67" aria-label="Play G4">G4</button>
+          <button type="button" class="whitekey" data-midi="69" aria-label="Play A4">A4</button>
+          <button type="button" class="whitekey" data-midi="71" aria-label="Play B4">B4</button>
+          <button type="button" class="blackkey" data-midi="49" aria-label="Play C#3" style="left:calc(4.429% - 2.143%);width:4.429%">C#</button>
+          <button type="button" class="blackkey" data-midi="51" aria-label="Play D#3" style="left:calc(11.571% - 2.143%);width:4.429%">D#</button>
+          <button type="button" class="blackkey" data-midi="54" aria-label="Play F#3" style="left:calc(25.857% - 2.143%);width:4.429%">F#</button>
+          <button type="button" class="blackkey" data-midi="56" aria-label="Play G#3" style="left:calc(33.000% - 2.143%);width:4.429%">G#</button>
+          <button type="button" class="blackkey" data-midi="58" aria-label="Play A#3" style="left:calc(40.143% - 2.143%);width:4.429%">A#</button>
+          <button type="button" class="blackkey" data-midi="61" aria-label="Play C#4" style="left:calc(54.429% - 2.143%);width:4.429%">C#</button>
+          <button type="button" class="blackkey" data-midi="63" aria-label="Play D#4" style="left:calc(61.571% - 2.143%);width:4.429%">D#</button>
+          <button type="button" class="blackkey" data-midi="66" aria-label="Play F#4" style="left:calc(75.857% - 2.143%);width:4.429%">F#</button>
+          <button type="button" class="blackkey" data-midi="68" aria-label="Play G#4" style="left:calc(83.000% - 2.143%);width:4.429%">G#</button>
+          <button type="button" class="blackkey" data-midi="70" aria-label="Play A#4" style="left:calc(90.143% - 2.143%);width:4.429%">A#</button>
+          </div>
           <label class="field" style="margin-top:9px"><input id="hints" type="checkbox" checked> Key hints <span class="sub">Tap, click, or use your computer keyboard (Z row / Q row)</span></label>
         </div>
       </section>
@@ -292,8 +321,23 @@
       </section>
 
       <section class="panel">
-        <div class="panel-head"><h2>Current exercise</h2><span class="sub" id="progress">1 / 1</span></div>
-        <div class="history" id="noteList"></div>
+        <div class="panel-head"><h2>Current exercise</h2><span class="sub" id="progress">1 / 14</span></div>
+        <div class="history" id="noteList">
+          <button type="button" class="historyrow"><span>1. E4</span><span>1 beat<span class="cur"> • Current</span></span></button>
+          <button type="button" class="historyrow"><span>2. E4</span><span>1 beat</span></button>
+          <button type="button" class="historyrow"><span>3. F4</span><span>1 beat</span></button>
+          <button type="button" class="historyrow"><span>4. G4</span><span>1 beat</span></button>
+          <button type="button" class="historyrow"><span>5. G4</span><span>1 beat</span></button>
+          <button type="button" class="historyrow"><span>6. F4</span><span>1 beat</span></button>
+          <button type="button" class="historyrow"><span>7. E4</span><span>1 beat</span></button>
+          <button type="button" class="historyrow"><span>8. D4</span><span>1 beat</span></button>
+          <button type="button" class="historyrow"><span>9. C4</span><span>1 beat</span></button>
+          <button type="button" class="historyrow"><span>10. C4</span><span>1 beat</span></button>
+          <button type="button" class="historyrow"><span>11. D4</span><span>1 beat</span></button>
+          <button type="button" class="historyrow"><span>12. E4</span><span>1 beat</span></button>
+          <button type="button" class="historyrow"><span>13. E4</span><span>2 beats</span></button>
+          <button type="button" class="historyrow"><span>14. D4</span><span>2 beats</span></button>
+        </div>
         <div class="sub" style="margin-top:10px">Tap any note in the list to focus it and hear it (with Piano guide on).</div>
       </section>
 
@@ -965,6 +1009,7 @@ function renderAll(){
 }
 try { loadPreset(); } catch(e){ /* the self-check below retries */ }
 renderAll();
+if(seq.length && $("keyboard").children.length && $("noteList").children.length) window.__pcsOK = true;
 /* Self-check: the first paint runs before some phone webviews have finished
    laying out (canvas width still 0) and any single hiccup used to leave the
    timeline, keyboard, and exercise list blank for the whole session — the
@@ -977,6 +1022,7 @@ function selfCheck(){
   if(seq.length && !$("noteList").children.length){ try { listNotes(); } catch(e){} }
   try { draw(); } catch(e){}
   try { updateTarget(); } catch(e){}
+  if(seq.length && $("keyboard").children.length && $("noteList").children.length) window.__pcsOK = true;
 }
 if(window.requestAnimationFrame) requestAnimationFrame(selfCheck);
 window.addEventListener("load", selfCheck);
@@ -989,6 +1035,66 @@ if(window.ResizeObserver){
     if(wNow && wNow !== lastCanvasW){ lastCanvasW = wNow; try { draw(); } catch(e){} }
   }).observe($("score"));
 }
+})();
+</script>
+<script>
+/* Boot guard — a separate, dependency-free script on purpose. The reported
+   failure was a copy of this page whose main engine never ran at all (the
+   static shell showed, but everything the script builds stayed blank:
+   keyboard, timeline, exercise list, counter stuck at its placeholder).
+   The markup now ships pre-rendered, and if the engine still hasn't booted
+   shortly after load, this guard paints the timeline itself and shows the
+   recovery notice at the top instead of leaving silent empty boxes. */
+(function(){
+  "use strict";
+  function $(id){ return document.getElementById(id); }
+  var SEQ = [64,64,65,67,67,65,64,62,60,60,62,64,64,62];
+  var DUR = [1,1,1,1,1,1,1,1,1,1,1,1,2,2];
+  var NAMES = ["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
+  function name(m){ return NAMES[((m % 12) + 12) % 12] + (Math.floor(m / 12) - 1); }
+  function paintTimeline(){
+    var c = $("score"); if(!c) return;
+    var r = c.getBoundingClientRect(); if(!r.width) return;
+    var d = Math.min(2, window.devicePixelRatio || 1);
+    c.width = Math.round(r.width * d); c.height = Math.round(r.height * d);
+    var g = c.getContext("2d"); if(!g) return;
+    g.setTransform(d, 0, 0, d, 0, 0);
+    var w = r.width, h = r.height;
+    var cs = getComputedStyle(document.documentElement);
+    g.fillStyle = cs.getPropertyValue("--canvas").trim() || "#0c1423";
+    g.fillRect(0, 0, w, h);
+    var lo = 46, hi = 74, top = 24, bottom = h - 26;
+    function yFor(m){ return bottom - (m - lo) / (hi - lo) * (bottom - top); }
+    var m, y;
+    for(m = lo; m <= hi; m++){
+      y = yFor(m);
+      g.strokeStyle = (m % 12 === 0) ? "rgba(130,145,170,.35)" : "rgba(130,145,170,.13)";
+      g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke();
+      if(m % 12 === 0){ g.fillStyle = cs.getPropertyValue("--muted").trim() || "#98a7c0"; g.font = "11px system-ui"; g.fillText(name(m), 5, y - 3); }
+    }
+    var total = 0, i;
+    for(i = 0; i < DUR.length; i++) total += DUR[i];
+    var acc = 0;
+    for(i = 0; i < SEQ.length; i++){
+      var x0 = acc / total * w, x1 = (acc + DUR[i]) / total * w;
+      y = yFor(SEQ[i]);
+      g.fillStyle = i === 0 ? "#8190ff" : "#586ba8";
+      g.globalAlpha = i === 0 ? 1 : 0.72;
+      g.beginPath();
+      if(g.roundRect) g.roundRect(x0 + 3, y - 7, Math.max(4, x1 - x0 - 6), 14, 4); else g.rect(x0 + 3, y - 7, Math.max(4, x1 - x0 - 6), 14);
+      g.fill(); g.globalAlpha = 1;
+      acc += DUR[i];
+    }
+    g.fillStyle = "#8190ff"; g.fillRect(0, 0, 2, h);
+  }
+  function guard(){
+    if(window.__pcsOK) return;
+    paintTimeline();
+    var warn = $("bootWarn"); if(warn) warn.classList.add("show");
+  }
+  if(document.readyState === "complete") setTimeout(guard, 600);
+  else window.addEventListener("load", function(){ setTimeout(guard, 600); });
+  setTimeout(guard, 2500);
 })();
 </script>
 </body>
