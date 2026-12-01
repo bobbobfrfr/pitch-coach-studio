@@ -1,25 +1,995 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#111827"><title>Pitch Coach Studio</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Pitch Coach Studio</title>
 <style>
-:root{--bg:#0b1020;--panel:#111a2b;--panel2:#18243a;--ink:#f3f6fc;--muted:#98a7c0;--line:#26354d;--accent:#7c8cff;--accent2:#a4adff;--good:#45d4a1;--warn:#ffbc69;--bad:#ff668b;--shadow:0 14px 34px #02061770}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0%,#202b50 0,transparent 38%),var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}main{max-width:1120px;margin:auto;padding:24px 18px 110px}header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}.brand{display:flex;gap:12px;align-items:center}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#798aff,#5b63d8);display:grid;place-items:center;font-size:22px;box-shadow:0 8px 22px #5c65d844}h1{font-size:1.5rem;margin:0;letter-spacing:-.04em}.eyebrow{font-size:.78rem;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}.header-actions{display:flex;gap:8px}.btn{border:1px solid var(--line);background:var(--panel2);color:var(--ink);padding:9px 13px;border-radius:12px;font-weight:650;transition:.15s}.btn:hover{border-color:var(--accent);transform:translateY(-1px)}.btn.primary{background:var(--accent);color:#11172b;border-color:var(--accent);font-weight:750}.btn.ghost{background:transparent}.btn.small{font-size:.82rem;padding:7px 10px}.btn.danger{color:var(--bad)}.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,.85fr);gap:16px;align-items:start}.col{display:grid;gap:16px}.panel{background:linear-gradient(180deg,#141e31ee,#101827);border:1px solid var(--line);border-radius:20px;padding:17px;box-shadow:var(--shadow)}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.panel-head h2{font-size:1rem;margin:0}.sub{color:var(--muted);font-size:.88rem}.tabs{display:inline-flex;background:#0d1524;border:1px solid var(--line);border-radius:13px;padding:3px;gap:3px}.tabs button{border:0;border-radius:10px;background:transparent;color:var(--muted);padding:8px 15px;font-weight:700}.tabs button.active{background:var(--accent);color:#11172b}.controlrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.field{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:.88rem}.field input[type=number],.field select,.input{background:#0d1524;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 10px}.field input[type=range]{accent-color:var(--accent);width:120px}.field input[type=checkbox]{accent-color:var(--accent)}.flex{flex:1}.hide{display:none!important}.practice-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}.selectwide{min-width:200px}.selectwide select{background:#0d1524;color:var(--ink);border:1px solid var(--line);padding:9px 12px;border-radius:11px}.score-canvas{width:100%;height:235px;display:block;border-radius:15px;background:#0c1423;border:1px solid #24334b}.live-card{text-align:center;padding:18px 14px 14px}.note-read{font-size:clamp(3.6rem,9vw,5.2rem);font-weight:850;letter-spacing:-.06em;line-height:1.05}.readline{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap}.micmeter{width:72px;height:8px;border-radius:20px;background:#28364d;overflow:hidden}.micmeter div{height:100%;width:0;background:var(--good)}.pitch-meter{position:relative;height:16px;margin:20px 8px 8px;border-radius:99px;background:linear-gradient(90deg,#4c9bff 0%,#3acb9a 45%,#3acb9a 55%,#f5ae58 100%)}.needle{position:absolute;top:-5px;left:50%;height:26px;width:5px;border-radius:5px;background:#f8fbff;box-shadow:0 0 0 2px #172136;transform:translateX(-50%);transition:left .08s}.meterlabels{display:flex;justify-content:space-between;color:var(--muted);font-size:.76rem}.statusline{min-height:28px;margin:12px 0 4px;color:var(--muted)}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.metric{background:#0d1524;border:1px solid #24334b;border-radius:13px;padding:11px;text-align:center}.metric strong{font-size:1.15rem;display:block}.metric small{color:var(--muted)}.musiclist{display:grid;gap:10px}.uploadgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.upload{background:#0d1524;border:1px dashed #40516d;border-radius:14px;padding:12px;text-align:center;min-height:92px;display:grid;align-content:center;gap:5px}.upload:hover{border-color:var(--accent)}.upload strong{font-size:.9rem}.upload small{color:var(--muted)}.upload input{display:none}.songaudio{width:100%;margin-top:10px}.song-title{display:flex;gap:8px;align-items:center}.keyboard{position:relative;height:150px;background:#090d16;border:1px solid #29374e;border-radius:14px;padding:4px;display:flex;overflow:hidden;touch-action:none;user-select:none}.whitekey{flex:1;min-width:0;background:linear-gradient(#f8fbff,#cbd5e3);border:1px solid #aeb9c9;border-radius:0 0 7px 7px;color:#263248;display:flex;align-items:end;justify-content:center;padding-bottom:6px;font-size:.66rem;font-weight:750}.whitekey.target{background:linear-gradient(#c6e6ff,#8dc8ff)}.whitekey.detect{box-shadow:inset 0 -5px var(--good)}.blackkey{position:absolute;top:4px;height:62%;width:5.8%;background:linear-gradient(#38465d,#101723);border:1px solid #050a13;border-radius:0 0 5px 5px;color:#e9eef7;z-index:2;display:flex;align-items:end;justify-content:center;padding-bottom:4px;font-size:.58rem}.blackkey.target{background:linear-gradient(#4c7ab2,#1c385b)}.keybar{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}.keyboard-wrap.collapsed{display:none}.statsgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.stat{background:#0d1524;border:1px solid #24334b;border-radius:13px;padding:12px}.stat span{display:block;color:var(--muted);font-size:.8rem}.stat b{font-size:1.3rem}.history{max-height:190px;overflow:auto}.historyrow{display:flex;justify-content:space-between;padding:8px 2px;border-bottom:1px solid var(--line);gap:10px;font-size:.87rem}.footer{position:fixed;bottom:0;left:0;right:0;padding:12px max(18px,env(safe-area-inset-left)) calc(12px + env(safe-area-inset-bottom));background:linear-gradient(180deg,transparent,#0b1020 35%);display:flex;justify-content:center;z-index:9}.footer button{width:min(900px,100%);padding:15px;font-size:1.05rem;border-radius:15px}.toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:#1a2940;border:1px solid var(--line);padding:10px 15px;border-radius:12px;z-index:20;display:none}.toast.show{display:block}.smallmuted{font-size:.78rem;color:var(--muted)}@media(max-width:800px){main{padding:16px 12px 100px}.layout{grid-template-columns:1fr}.rightcol{grid-row:auto}.panel{padding:14px}.score-canvas{height:210px}.keyboard{height:125px}.uploadgrid{grid-template-columns:1fr 1fr 1fr}.note-read{font-size:4rem}.header-actions .btn:not(#themeBtn){display:none}}@media(max-width:480px){.uploadgrid{grid-template-columns:1fr}.upload{min-height:68px}.metrics{grid-template-columns:repeat(3,1fr)}.metric{padding:8px 4px}.header-actions{gap:4px}.btn{padding:8px 10px}}
-</style></head><body><main>
-<header><div class="brand"><div class="logo">♬</div><div><h1>Pitch Coach <span style="color:var(--accent2)">Studio</span></h1><div class="eyebrow">Intonation · Rehearsal · Practice</div></div></div><div class="header-actions"><button class="btn ghost" id="themeBtn">Light mode</button></div></header>
-<div class="layout">
-<div class="col">
-<section class="panel"><div class="practice-top"><div class="tabs"><button id="practiceTab" class="active">Practice</button><button id="tunerTab">Tuner</button></div><div class="controlrow"><label class="field">A4<input id="a4" type="number" min="415" max="466" value="440" style="width:72px">Hz</label><label class="field">Input gate<input id="gate" type="range" min="2" max="40" value="10"></label></div></div></section>
-<section class="panel" id="practicePanel"><div class="panel-head"><h2>Practice session</h2><span class="sub" id="songLabel">Ode to Joy</span></div><div class="controlrow" style="margin-bottom:12px"><div class="selectwide flex"><select id="preset" style="width:100%"><option value="ode">Ode to Joy · melody</option><option value="scale">C major · ascending/descending</option><option value="warm">Five-note warm-up</option><option value="triad">Major triad arpeggio</option><option value="jump">Fifth & octave</option><option value="chromatic">Chromatic passage</option></select></div><button class="btn" id="customBtn">Custom notes</button><button class="btn" id="playBtn">▶ Reference</button></div><div id="customBox" class="controlrow hide" style="margin-bottom:12px"><input id="customNotes" class="input flex" value="C4 D4 E4 F4 G4:2" placeholder="C4 D4 E4 F#3 Bb4 R"><button class="btn primary" id="loadCustom">Load</button><small class="smallmuted">Use note names (C4, F#3, Bb4), R for rest, :2 for duration.</small></div><div class="controlrow"><label class="field">Tempo<input id="tempo" type="range" min="40" max="140" value="100"><span id="tempoText">104 BPM</span></label><label class="field"><input id="guide" type="checkbox" checked> Piano guide</label><label class="field"><input id="metro" type="checkbox"> Click</label><label class="field"><input id="exact" type="checkbox"> Exact octave</label></div><div class="controlrow" style="margin-top:10px"><label class="field">Tolerance<select id="tol"><option value="10">±10 cents</option><option value="20" selected>±20 cents</option><option value="35">±35 cents</option><option value="50">±50 cents</option></select></label><label class="field">Count-in<select id="count"><option value="0">Off</option><option value="2">2 beats</option><option value="4" selected>4 beats</option></select></label><label class="field"><input id="step" type="checkbox"> Wait for pitch</label><label class="field"><input id="loop" type="checkbox"> Loop</label></div></section>
-<section class="panel" id="scorePanel"><div class="panel-head"><h2>Pitch timeline</h2><div class="controlrow"><button class="btn small" id="clearTrace">Clear trace</button><button class="btn small" id="transposeDown">−</button><button class="btn small" id="transposeUp">+</button></div></div><canvas id="score" class="score-canvas"></canvas><div class="smallmuted" style="margin-top:8px">Tap a note to select it. The live trace appears over the reference.</div></section>
-<section class="panel live-card"><div class="readline"><div id="note" class="note-read">—</div><div class="field">Mic<div class="micmeter"><div id="micFill"></div></div><span id="hz">— Hz</span></div></div><div class="pitch-meter"><i class="needle" id="needle"></i></div><div class="meterlabels"><span>Flat</span><span>In tune</span><span>Sharp</span></div><div class="statusline" id="feedback">Ready. Start the microphone to begin.</div><div class="metrics"><div class="metric"><strong id="confidence">—</strong><small>Confidence</small></div><div class="metric"><strong id="cents">—</strong><small>Deviation</small></div><div class="metric"><strong id="target">—</strong><small>Target</small></div></div></section>
-<section class="panel"><div class="keybar"><div><h2 style="font-size:1rem;margin:0">Reference keyboard</h2><div class="sub" id="keyrange">C3 – B4</div></div><div class="controlrow"><label class="field">Volume<input id="vol" type="range" min="0" max="100" value="55"></label><button class="btn small" id="octDown">− Oct</button><button class="btn small" id="octUp">+ Oct</button><button class="btn small" id="sustain">Sustain</button><button class="btn small" id="collapseKeys">Hide</button></div></div><div class="keyboard-wrap" id="keyboardWrap"><div class="keyboard" id="keyboard" style="margin-top:10px"></div><label class="field" style="margin-top:9px"><input id="hints" type="checkbox" checked> Key hints <span class="sub">Mouse, touch or keyboard</span></label></div></section>
-</div>
-<div class="col rightcol">
-<section class="panel"><div class="panel-head"><h2>My Music</h2><span class="sub">Import your repertoire</span></div><div class="uploadgrid"><label class="upload"><strong>♬ MusicXML</strong><small>Notation / part</small><input type="file" id="xmlFile" accept=".xml,.musicxml"></label><label class="upload"><strong>♪ MIDI</strong><small>Note sequence</small><input type="file" id="midiFile" accept=".mid,.midi"></label><label class="upload"><strong>♫ Audio</strong><small>Listen alongside</small><input type="file" id="audioFile" accept="audio/*"></label></div><audio id="audioPlayer" class="songaudio hide" controls></audio><div id="importStatus" class="sub" style="margin-top:10px">Imported note sequences become the practice target. Audio is playback only.</div></section>
-<section class="panel"><div class="panel-head"><h2>Session statistics</h2><button class="btn small" id="resetStats">Reset</button></div><div class="statsgrid"><div class="stat"><b id="frames">0</b><span>Samples</span></div><div class="stat"><b id="accuracy">0%</b><span>In-tune samples</span></div><div class="stat"><b id="mean">—</b><span>Mean deviation</span></div><div class="stat"><b id="duration">0:00</b><span>Session time</span></div></div><div class="controlrow" style="margin-top:12px"><button class="btn" id="export">Export session CSV</button><button class="btn" id="resetSeq">Reset exercise</button></div></section>
-<section class="panel"><div class="panel-head"><h2>Current exercise</h2><span class="sub" id="progress">1 / 1</span></div><div class="history" id="noteList"></div><div class="sub" style="margin-top:10px">Click any note in the list to focus it.</div></section>
-<section class="panel"><div class="panel-head"><h2>Controls</h2></div><div class="sub">Keep the device microphone near you, reduce background noise, and use headphones when listening to the reference. Pitch is analyzed locally in this browser session.</div></section>
-</div></div></main><div class="footer"><button class="btn primary" id="startBtn">Start microphone</button></div><div class="toast" id="toast"></div>
+  :root{
+    color-scheme: dark;
+    --bg:#0b1020; --bg-glow:#202b50;
+    --panel:#131d30; --panel2:#18243a; --inset:#0d1524; --canvas:#0c1423;
+    --ink:#f3f6fc; --muted:#98a7c0; --line:#26354d; --line-soft:#24334b;
+    --accent:#7c8cff; --accent2:#a4adff; --accent-ink:#11172b;
+    --good:#45d4a1; --warn:#ffbc69; --bad:#ff668b; --flat:#4c9bff;
+    --shadow:0 14px 34px rgba(2,6,23,.44);
+    --key-white-1:#f8fbff; --key-white-2:#cbd5e3; --key-border:#aeb9c9; --key-ink:#263248;
+  }
+  :root[data-theme="light"]{
+    color-scheme: light;
+    --bg:#e9eef7; --bg-glow:#dbe4fb;
+    --panel:#ffffff; --panel2:#f4f7fc; --inset:#eef2f9; --canvas:#f2f5fb;
+    --ink:#172033; --muted:#5d6b84; --line:#d5deeb; --line-soft:#dde4f0;
+    --accent:#5b63d8; --accent2:#4650c4; --accent-ink:#ffffff;
+    --good:#0d9d6e; --warn:#b97a12; --bad:#d92d5c; --flat:#2470d8;
+    --shadow:0 10px 28px rgba(19,32,68,.10);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; color:var(--ink);
+    background:radial-gradient(ellipse at 10% 0%, var(--bg-glow) 0, transparent 38%), var(--bg);
+    font:15px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    min-height:100vh;
+  }
+  button,input,select{font:inherit}
+  button{cursor:pointer}
+  button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
+  main{max-width:1120px;margin:auto;padding:24px 18px 118px}
+  header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+  .brand{display:flex;gap:12px;align-items:center;min-width:0}
+  .logo{width:44px;height:44px;flex:none;border-radius:14px;background:linear-gradient(135deg,#798aff,#5b63d8);display:grid;place-items:center;font-size:22px;color:#fff;box-shadow:0 8px 22px rgba(92,101,216,.27)}
+  h1{font-size:1.5rem;margin:0;letter-spacing:-.04em;line-height:1.15}
+  h1 .accent{color:var(--accent2)}
+  .eyebrow{font-size:.78rem;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
+  .header-actions{display:flex;gap:8px;flex-wrap:wrap}
+  .btn{border:1px solid var(--line);background:var(--panel2);color:var(--ink);padding:9px 13px;border-radius:12px;font-weight:650;transition:border-color .15s, transform .15s;min-height:40px}
+  .btn:hover{border-color:var(--accent)}
+  .btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:750}
+  .btn.ghost{background:transparent}
+  .btn.small{font-size:.82rem;padding:7px 10px;min-height:36px}
+  .btn.danger{color:var(--bad)}
+  .btn[aria-pressed="true"]{border-color:var(--accent);color:var(--accent2)}
+  .layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,.85fr);gap:16px;align-items:start}
+  .col{display:grid;gap:16px;min-width:0}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:17px;box-shadow:var(--shadow)}
+  .panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+  .panel-head h2{font-size:1rem;margin:0}
+  .sub{color:var(--muted);font-size:.88rem}
+  .tabs{display:inline-flex;background:var(--inset);border:1px solid var(--line);border-radius:13px;padding:3px;gap:3px}
+  .tabs button{border:0;border-radius:10px;background:transparent;color:var(--muted);padding:8px 15px;font-weight:700;min-height:38px}
+  .tabs button.active{background:var(--accent);color:var(--accent-ink)}
+  .controlrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .field{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:.88rem;min-height:36px}
+  .field input[type=number],.field select,.input{background:var(--inset);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:38px}
+  .field input[type=range]{accent-color:var(--accent);width:120px;min-height:36px}
+  .field input[type=checkbox]{accent-color:var(--accent);width:20px;height:20px;flex:none}
+  .flex{flex:1;min-width:0}
+  .hide{display:none !important}
+  .practice-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+  .selectwide{min-width:180px}
+  .selectwide select{background:var(--inset);color:var(--ink);border:1px solid var(--line);padding:9px 12px;border-radius:11px;width:100%;min-height:40px}
+  .score-canvas{width:100%;height:235px;display:block;border-radius:15px;background:var(--canvas);border:1px solid var(--line-soft);cursor:pointer}
+  .live-card{text-align:center;padding:18px 14px 14px}
+  .note-read{font-size:clamp(3.6rem,9vw,5.2rem);font-weight:850;letter-spacing:-.06em;line-height:1.05;min-width:2.2ch}
+  .readline{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap}
+  .micmeter{width:72px;height:8px;border-radius:20px;background:var(--line-soft);overflow:hidden}
+  .micmeter div{height:100%;width:0;background:var(--good)}
+  .pitch-meter{position:relative;height:16px;margin:20px 8px 8px;border-radius:99px;background:linear-gradient(90deg,var(--flat) 0%,var(--good) 45%,var(--good) 55%,var(--warn) 100%)}
+  .needle{position:absolute;top:-5px;left:50%;height:26px;width:5px;border-radius:5px;background:var(--ink);box-shadow:0 0 0 2px var(--panel);transform:translateX(-50%);transition:left .08s linear}
+  .meterlabels{display:flex;justify-content:space-between;color:var(--muted);font-size:.76rem}
+  .statusline{min-height:28px;margin:12px 0 4px;color:var(--muted)}
+  .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .metric{background:var(--inset);border:1px solid var(--line-soft);border-radius:13px;padding:11px;text-align:center}
+  .metric strong{font-size:1.15rem;display:block}
+  .metric small{color:var(--muted)}
+  .uploadgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .upload{background:var(--inset);border:1px dashed var(--line);border-radius:14px;padding:12px;text-align:center;min-height:92px;display:grid;align-content:center;gap:5px;cursor:pointer}
+  .upload:hover{border-color:var(--accent)}
+  .upload strong{font-size:.9rem}
+  .upload small{color:var(--muted)}
+  .upload input{display:none}
+  .songaudio{width:100%;margin-top:10px}
+  .keyboard{position:relative;height:150px;background:var(--canvas);border:1px solid var(--line-soft);border-radius:14px;padding:4px;display:flex;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+  .whitekey{flex:1;min-width:0;background:linear-gradient(var(--key-white-1),var(--key-white-2));border:1px solid var(--key-border);border-radius:0 0 7px 7px;color:var(--key-ink);display:flex;align-items:flex-end;justify-content:center;padding:0 0 6px;font-size:.66rem;font-weight:750;min-height:44px}
+  .whitekey.target{background:linear-gradient(#c6e6ff,#8dc8ff)}
+  .whitekey.detect{box-shadow:inset 0 -6px var(--good)}
+  .blackkey{position:absolute;top:4px;height:62%;background:linear-gradient(#38465d,#101723);border:1px solid #050a13;border-radius:0 0 5px 5px;color:#e9eef7;z-index:2;display:flex;align-items:flex-end;justify-content:center;padding:0 0 4px;font-size:.58rem;min-height:44px}
+  .blackkey.target{background:linear-gradient(#4c7ab2,#1c385b)}
+  .blackkey.detect{box-shadow:inset 0 -5px var(--good)}
+  .keybar{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
+  .statsgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+  .stat{background:var(--inset);border:1px solid var(--line-soft);border-radius:13px;padding:12px}
+  .stat span{display:block;color:var(--muted);font-size:.8rem}
+  .stat b{font-size:1.3rem}
+  .history{max-height:210px;overflow:auto}
+  .historyrow{display:flex;justify-content:space-between;align-items:center;padding:6px 2px;border-bottom:1px solid var(--line);gap:10px;font-size:.87rem;width:100%;background:none;border-top:0;border-left:0;border-right:0;color:var(--ink);text-align:left;min-height:40px;cursor:pointer}
+  .historyrow:hover{color:var(--accent2)}
+  .historyrow .cur{color:var(--good);font-weight:700}
+  .footer{position:fixed;bottom:0;left:0;right:0;padding:12px max(18px,env(safe-area-inset-left)) calc(12px + env(safe-area-inset-bottom));background:linear-gradient(180deg,transparent,var(--bg) 35%);display:flex;justify-content:center;z-index:9}
+  .footer button{width:min(900px,100%);padding:15px;font-size:1.05rem;border-radius:15px;min-height:52px}
+  .toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:var(--panel2);border:1px solid var(--line);color:var(--ink);padding:10px 15px;border-radius:12px;z-index:20;display:none;max-width:calc(100vw - 32px);text-align:center;box-shadow:var(--shadow)}
+  .toast.show{display:block}
+  .smallmuted{font-size:.78rem;color:var(--muted)}
+  .codebox{background:var(--inset);border:1px solid var(--line-soft);border-radius:12px;padding:12px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.8rem;line-height:1.6;white-space:pre-wrap;word-break:break-word;color:var(--ink)}
+  .gh-steps{margin:0;padding-left:20px;color:var(--muted);font-size:.9rem;display:grid;gap:6px}
+  .gh-steps b{color:var(--ink)}
+  @media (prefers-reduced-motion: reduce){ .needle{transition:none} .btn{transition:none} }
+  @media(max-width:800px){
+    main{padding:16px 12px 104px}
+    .layout{grid-template-columns:1fr}
+    .panel{padding:14px}
+    .score-canvas{height:210px}
+    .keyboard{height:128px}
+    .note-read{font-size:4rem}
+  }
+  @media(max-width:480px){
+    .uploadgrid{grid-template-columns:1fr}
+    .upload{min-height:68px}
+    .metric{padding:8px 4px}
+    .btn{padding:8px 10px}
+    .field input[type=range]{width:96px}
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand">
+      <div class="logo" aria-hidden="true">♬</div>
+      <div>
+        <h1>Pitch Coach <span class="accent">Studio</span></h1>
+        <div class="eyebrow">Intonation · Rehearsal · Practice</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <a class="btn ghost" href="#githubPanel" style="text-decoration:none;display:inline-flex;align-items:center">Publish to GitHub</a>
+      <button class="btn ghost" id="themeBtn" type="button">Light mode</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <div class="col">
+      <section class="panel">
+        <div class="practice-top">
+          <div class="tabs" role="tablist" aria-label="Mode">
+            <button id="practiceTab" class="active" type="button" role="tab" aria-selected="true">Practice</button>
+            <button id="tunerTab" type="button" role="tab" aria-selected="false">Tuner</button>
+          </div>
+          <div class="controlrow">
+            <label class="field">A4 <input id="a4" type="number" min="415" max="466" value="440" style="width:76px"> Hz</label>
+            <label class="field">Input gate <input id="gate" type="range" min="2" max="40" value="10" aria-label="Input gate"></label>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="practicePanel">
+        <div class="panel-head"><h2>Practice session</h2><span class="sub" id="songLabel">Ode to Joy</span></div>
+        <div class="controlrow" style="margin-bottom:12px">
+          <div class="selectwide flex">
+            <select id="preset" aria-label="Exercise preset">
+              <option value="ode">Ode to Joy · melody</option>
+              <option value="scale">C major · ascending/descending</option>
+              <option value="warm">Five-note warm-up</option>
+              <option value="triad">Major triad arpeggio</option>
+              <option value="jump">Fifth &amp; octave</option>
+              <option value="chromatic">Chromatic passage</option>
+            </select>
+          </div>
+          <button class="btn" id="customBtn" type="button">Custom notes</button>
+          <button class="btn" id="playBtn" type="button">▶ Reference</button>
+        </div>
+        <div id="customBox" class="controlrow hide" style="margin-bottom:12px">
+          <input id="customNotes" class="input flex" value="C4 D4 E4 F4 G4:2" placeholder="C4 D4 E4 F#3 Bb4 R" aria-label="Custom notes">
+          <button class="btn primary" id="loadCustom" type="button">Load</button>
+          <small class="smallmuted">Use note names (C4, F#3, Bb4), R for rest, :2 for duration in beats.</small>
+        </div>
+        <div class="controlrow">
+          <label class="field">Tempo <input id="tempo" type="range" min="40" max="180" value="100"> <span id="tempoText">100 BPM</span></label>
+          <label class="field"><input id="guide" type="checkbox" checked> Piano guide</label>
+          <label class="field"><input id="metro" type="checkbox"> Click</label>
+          <label class="field"><input id="exact" type="checkbox"> Exact octave</label>
+        </div>
+        <div class="controlrow" style="margin-top:10px">
+          <label class="field">Tolerance
+            <select id="tol">
+              <option value="10">±10 cents</option>
+              <option value="20" selected>±20 cents</option>
+              <option value="35">±35 cents</option>
+              <option value="50">±50 cents</option>
+            </select>
+          </label>
+          <label class="field">Count-in
+            <select id="count">
+              <option value="0">Off</option>
+              <option value="2">2 beats</option>
+              <option value="4" selected>4 beats</option>
+            </select>
+          </label>
+          <label class="field"><input id="step" type="checkbox"> Wait for pitch</label>
+          <label class="field"><input id="loop" type="checkbox"> Loop</label>
+        </div>
+      </section>
+
+      <section class="panel" id="scorePanel">
+        <div class="panel-head">
+          <h2>Pitch timeline</h2>
+          <div class="controlrow">
+            <button class="btn small" id="clearTrace" type="button">Clear trace</button>
+            <button class="btn small" id="transposeDown" type="button" aria-label="Transpose down a semitone">−</button>
+            <button class="btn small" id="transposeUp" type="button" aria-label="Transpose up a semitone">+</button>
+          </div>
+        </div>
+        <canvas id="score" class="score-canvas"></canvas>
+        <div class="smallmuted" style="margin-top:8px">Tap a note on the timeline to select it. Your live pitch trace (pink) draws over the reference.</div>
+      </section>
+
+      <section class="panel live-card" aria-live="polite">
+        <div class="readline">
+          <div id="note" class="note-read">—</div>
+          <div class="field">Mic
+            <div class="micmeter" aria-hidden="true"><div id="micFill"></div></div>
+            <span id="hz">— Hz</span>
+          </div>
+        </div>
+        <div class="pitch-meter"><i class="needle" id="needle"></i></div>
+        <div class="meterlabels"><span>Flat</span><span>In tune</span><span>Sharp</span></div>
+        <div class="statusline" id="feedback">Ready. Start the microphone to begin.</div>
+        <div class="metrics">
+          <div class="metric"><strong id="confidence">—</strong><small>Confidence</small></div>
+          <div class="metric"><strong id="cents">—</strong><small>Deviation</small></div>
+          <div class="metric"><strong id="target">—</strong><small>Target</small></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="keybar">
+          <div>
+            <h2 style="font-size:1rem;margin:0">Reference keyboard</h2>
+            <div class="sub" id="keyrange">C3 – B4</div>
+          </div>
+          <div class="controlrow">
+            <label class="field">Volume <input id="vol" type="range" min="0" max="100" value="55"></label>
+            <button class="btn small" id="octDown" type="button">− Oct</button>
+            <button class="btn small" id="octUp" type="button">+ Oct</button>
+            <button class="btn small" id="sustain" type="button" aria-pressed="false">Sustain</button>
+            <button class="btn small" id="collapseKeys" type="button">Hide</button>
+          </div>
+        </div>
+        <div id="keyboardWrap">
+          <div class="keyboard" id="keyboard" style="margin-top:10px"></div>
+          <label class="field" style="margin-top:9px"><input id="hints" type="checkbox" checked> Key hints <span class="sub">Tap, click, or use your computer keyboard (Z row / Q row)</span></label>
+        </div>
+      </section>
+    </div>
+
+    <div class="col">
+      <section class="panel">
+        <div class="panel-head"><h2>My Music</h2><span class="sub">Import your repertoire</span></div>
+        <div class="uploadgrid">
+          <label class="upload"><strong>♬ MusicXML</strong><small>Notation / part</small><input type="file" id="xmlFile" accept=".xml,.musicxml"></label>
+          <label class="upload"><strong>♪ MIDI</strong><small>Note sequence</small><input type="file" id="midiFile" accept=".mid,.midi"></label>
+          <label class="upload"><strong>♫ Audio</strong><small>Listen alongside</small><input type="file" id="audioFile" accept="audio/*"></label>
+        </div>
+        <audio id="audioPlayer" class="songaudio hide" controls></audio>
+        <div id="importStatus" class="sub" style="margin-top:10px">Imported MusicXML and MIDI note sequences become the practice target. Audio plays back alongside — it isn't converted into target pitches.</div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head"><h2>Session statistics</h2><button class="btn small" id="resetStats" type="button">Reset</button></div>
+        <div class="statsgrid">
+          <div class="stat"><b id="frames">0</b><span>Samples</span></div>
+          <div class="stat"><b id="accuracy">0%</b><span>In-tune samples</span></div>
+          <div class="stat"><b id="mean">—</b><span>Mean deviation</span></div>
+          <div class="stat"><b id="duration">0:00</b><span>Session time</span></div>
+        </div>
+        <div class="controlrow" style="margin-top:12px">
+          <button class="btn" id="exportCsv" type="button">Export session CSV</button>
+          <button class="btn" id="resetSeq" type="button">Reset exercise</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head"><h2>Current exercise</h2><span class="sub" id="progress">1 / 1</span></div>
+        <div class="history" id="noteList"></div>
+        <div class="sub" style="margin-top:10px">Tap any note in the list to focus it and hear it (with Piano guide on).</div>
+      </section>
+
+      <section class="panel" id="githubPanel">
+        <div class="panel-head"><h2>Publish to GitHub</h2><span class="sub">This app is one file</span></div>
+        <p class="sub" style="margin-top:0">Pitch Coach Studio is a single self-contained <b>index.html</b> — no build step, no dependencies. That makes it a perfect GitHub repo and a free GitHub Pages site.</p>
+        <ol class="gh-steps">
+          <li><b>Download the app</b> below — you get <i>index.html</i> and a ready-made <i>README.md</i>.</li>
+          <li><b>Create a repo</b> on GitHub (e.g. <i>pitch-coach-studio</i>) and upload both files, or use the commands below.</li>
+          <li><b>Turn on Pages:</b> repo Settings → Pages → deploy from the <i>main</i> branch. Your app is live at <i>you.github.io/pitch-coach-studio</i>.</li>
+        </ol>
+        <div class="controlrow" style="margin-top:12px">
+          <button class="btn primary" id="dlApp" type="button">Download index.html</button>
+          <button class="btn" id="dlReadme" type="button">Download README.md</button>
+          <button class="btn" id="copyGit" type="button">Copy git commands</button>
+        </div>
+        <div class="codebox" id="gitBox" style="margin-top:12px">git init
+git add index.html README.md
+git commit -m "Pitch Coach Studio"
+git branch -M main
+git remote add origin https://github.com/YOUR-USERNAME/pitch-coach-studio.git
+git push -u origin main</div>
+        <p class="smallmuted" style="margin-bottom:0">Swap in your GitHub username in the remote line. The download captures this app exactly as you're using it now.</p>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head"><h2>Getting a clean reading</h2></div>
+        <div class="sub">Keep the microphone near you, cut background noise, and wear headphones when listening to the reference so it doesn't leak into the mic. Sing steady, single notes — vibrato and sliding will swing the needle. All pitch analysis happens locally in this browser session; no audio leaves your device.</div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<div class="footer"><button class="btn primary" id="startBtn" type="button">Start microphone</button></div>
+<div class="toast" id="toast" role="status"></div>
+
 <script>
-(()=>{const $=id=>document.getElementById(id);let seq=[],idx=0,octBase=3,keyboardVisible=true,sustain=false,mode='practice',active=false,ctx=null,stream=null,analyser=null,buffer=null,raf=0,trace=[],detected=null,conf=0,frames=0,hits=0,devSum=0,started=0,elapsed=0,timer=null,stepStable=0,playTimer=null,transpose=0;const pc={C:0,D:2,E:4,F:5,G:7,A:9,B:11};const midiHz=m=>Number($('a4').value)*Math.pow(2,(m-69)/12);const midiName=m=>{let names=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];return names[((m%12)+12)%12]+(Math.floor(m/12)-1)};const noteMidi=s=>{let m=s.match(/^([A-G])([#b]?)(-?\\d+)$/);if(!m)throw Error('Invalid note: '+s);return 12*(Number(m[3])+1)+pc[m[1]]+(m[2]==='#'?1:m[2]==='b'?-1:0)};const toast=s=>{let t=$('toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500)};function loadPreset(v=$('preset').value){let raw={ode:'E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 E4:2 D4:2',scale:'C4 D4 E4 F4 G4 A4 B4 C5 B4 A4 G4 F4 E4 D4 C4',warm:'C4 D4 E4 D4 C4 R C4 D4 E4 F4 G4',triad:'C4 E4 G4 C5 G4 E4 C4',jump:'C4 G4 C5 G4 C4 R G3 G4 G5',chromatic:'C4 C#4 D4 D#4 E4 F4 F#4 G4 G#4 A4 A#4 B4 C5'}[v];load(raw);$('songLabel').textContent=$('preset').selectedOptions[0].text}function load(raw){let notes=raw.trim().split(/[\\s,]+/).filter(Boolean).map(t=>{if(t.toUpperCase()==='R')return{midi:null,dur:1};let [s,d]=t.split(':');return{midi:noteMidi(s),dur:Math.max(.25,Number(d||1))}});if(!notes.length)throw Error('Enter at least one note.');seq=notes;idx=0;trace=[];stepStable=0;draw();listNotes()}function listNotes(){let el=$('noteList');el.innerHTML='';seq.forEach((n,i)=>{let row=document.createElement('div');row.className='historyrow';row.innerHTML=`<span>${i+1}. ${n.midi==null?'Rest':midiName(n.midi)}</span><span>${n.dur} beat${n.dur===1?'':'s'} ${i===idx?'• Current':''}</span>`;row.onclick=()=>{idx=i;stepStable=0;draw();if(n.midi!=null&&$('guide').checked)playNote(n.midi,.5)};el.appendChild(row)});$('progress').textContent=`${Math.min(idx+1,seq.length)} / ${seq.length}`}function draw(){let c=$('score'),r=c.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);c.width=r.width*d;c.height=r.height*d;let g=c.getContext('2d');g.scale(d,d);let w=r.width,h=r.height;g.fillStyle='#0c1423';g.fillRect(0,0,w,h);let notes=seq.filter(n=>n.midi!=null);if(!notes.length)return;let lo=Math.min(48,...notes.map(n=>n.midi))-2,hi=Math.max(72,...notes.map(n=>n.midi))+2,span=Math.max(1,hi-lo),top=24,bottom=h-26;for(let m=lo;m<=hi;m++){let y=bottom-(m-lo)/span*(bottom-top);g.strokeStyle=m%12===0?'#52657c55':'#52657c22';g.beginPath();g.moveTo(0,y);g.lineTo(w,y);g.stroke();if(m%12===0){g.fillStyle='#8291aa';g.font='11px system-ui';g.fillText(midiName(m),5,y-3)}}let nx=w/Math.max(1,seq.length);seq.forEach((n,i)=>{if(n.midi==null)return;let y=bottom-(n.midi-lo)/span*(bottom-top);g.fillStyle=i===idx?'#8190ff':i<idx?'#39c99a':'#586ba8';g.globalAlpha=i===idx?1:.72;g.beginPath();g.roundRect(i*nx+3,y-7,nx-6,14,4);g.fill();g.globalAlpha=1});trace.slice(-220).forEach(p=>{let px=p.x*w,py=bottom-(p.m/100-lo)/span*(bottom-top);g.fillStyle='#ff668b';g.beginPath();g.arc(px,py,2.3,0,Math.PI*2);g.fill()});g.fillStyle='#8190ff';g.fillRect(idx*nx,0,2,h);updateKeys();listNotes()}function updateKeys(){document.querySelectorAll('[data-midi]').forEach(k=>{let m=Number(k.dataset.midi);k.classList.toggle('target',seq[idx]?.midi===m);k.classList.toggle('detect',detected===m)})}function drawKeyboard(){let el=$('keyboard');el.innerHTML='';let start=12*(octBase+1),white=[0,2,4,5,7,9,11],whiteM=[];for(let o=0;o<2;o++)white.forEach(p=>whiteM.push(start+12*o+p));whiteM.forEach(m=>{let k=document.createElement('button');k.className='whitekey';k.dataset.midi=m;k.textContent=$('hints').checked?midiName(m):midiName(m).replace(/\\d/,'');k.onclick=()=>pianoKey(m);el.appendChild(k)});let blacks=[];for(let o=0;o<2;o++)[1,3,6,8,10].forEach(p=>blacks.push(start+12*o+p));let whites=[0,2,4,5,7,9,11],blackOffsets={1:0,3:1,6:3,8:4,10:5};blacks.forEach(m=>{let b=document.createElement('button');b.className='blackkey';b.dataset.midi=m;b.textContent=$('hints').checked?midiName(m).replace(/\\d/,''):' ';let pitch=m%12,oct=Math.floor(m/12),base=12*(octBase+1);let index=(oct-octBase)*7+blackOffsets[pitch];let width=100/14;b.style.left=`calc(${index*width+width*.62}% - ${width*.3}%)`;b.style.width=`${width*.62}%`;b.onclick=e=>{e.stopPropagation();pianoKey(m)};el.appendChild(b)});$('keyrange').textContent='C'+octBase+' – B'+(octBase+1);updateKeys()}function audio(){if(!ctx)ctx=new(window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')ctx.resume()}function playNote(m,dur=.45){audio();let osc=ctx.createOscillator(),gain=ctx.createGain();osc.type='triangle';osc.frequency.value=midiHz(m);gain.gain.setValueAtTime(Number($('vol').value)/100*.16,ctx.currentTime);gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+Math.max(.1,dur)*(sustain?1.5:1));osc.connect(gain).connect(ctx.destination);osc.start();osc.stop(ctx.currentTime+Math.max(.1,dur)*(sustain?1.5:1));}function pianoKey(m){playNote(m,.35);detected=m;updateKeys()}function detectPitch(){let a=buffer,n=a.length,rate=ctx.sampleRate,minLag=Math.floor(rate/850),maxLag=Math.min(Math.floor(rate/65),n/2),rms=0;for(let i=0;i<n;i++)rms+=a[i]*a[i];rms=Math.sqrt(rms/n);$('micFill').style.width=Math.min(100,rms*900)+'%';if(rms<Number($('gate').value)/1000){conf=0;return null}let diff=new Float32Array(maxLag+1);for(let tau=minLag;tau<=maxLag;tau++){let sum=0;for(let i=0;i<n-tau;i++){let d=a[i]-a[i+tau];sum+=d*d}diff[tau]=sum}let cm=new Float32Array(maxLag+1),running=0;for(let t=1;t<=maxLag;t++){running+=diff[t];cm[t]=running?diff[t]*t/running:1}let tau=minLag;while(tau<maxLag&&cm[tau]>.15)tau++;if(tau>=maxLag||cm[tau]>.38){conf=0;return null}while(tau+1<maxLag&&cm[tau+1]<cm[tau])tau++;let refined=tau;if(tau>1&&tau<maxLag){let l=cm[tau-1],c=cm[tau],rr=cm[tau+1],den=l-2*c+rr;if(den)refined=tau+.5*(l-rr)/den}conf=Math.max(0,1-cm[tau]);return rate/refined}function loop(){if(!active)return;analyser.getFloatTimeDomainData(buffer);let f=detectPitch();if(f&&conf>.6){let m=Math.round(69+12*Math.log2(f/Number($('a4').value))),hz=midiHz(m),cents=1200*Math.log2(f/hz),tgt=seq[idx]?.midi;detected=m;$('note').textContent=midiName(m);$('note').style.color=Math.abs(cents)<=Number($('tol').value)?'var(--good)':cents<0?'var(--flat)':'var(--warn)';$('hz').textContent=f.toFixed(1)+' Hz';$('confidence').textContent=Math.round(conf*100)+'%';let targetC=tgt==null?cents:1200*Math.log2(f/midiHz(tgt));$('cents').textContent=(targetC>0?'+':'')+Math.round(targetC)+'¢';$('target').textContent=tgt==null?'—':midiName(tgt);$('needle').style.left=Math.max(2,Math.min(98,50+targetC/2))+'%';let good=tgt!=null&&Math.abs(targetC)<=Number($('tol').value)&&(!$('exact').checked||m===tgt);frames++;devSum+=Math.abs(targetC);if(good)hits++;$('frames').textContent=frames;$('accuracy').textContent=Math.round(hits/Math.max(1,frames)*100)+'%';$('mean').textContent=Math.round(devSum/Math.max(1,frames))+'¢';trace.push({x:(idx+.5)/seq.length,m:m*100+cents});if(trace.length>500)trace.shift();if(good){stepStable++;$('feedback').textContent='In tune · hold steady';if($('step').checked&&stepStable>8)advance()}else stepStable=0}else{$('note').textContent='—';$('note').style.color='var(--ink)';$('hz').textContent='— Hz';$('confidence').textContent='—';$('cents').textContent='—';detected=null;stepStable=0;$('feedback').textContent='Listening…'}draw();raf=requestAnimationFrame(loop)}function advance(){idx++;stepStable=0;if(idx>=seq.length){if($('loop').checked)idx=0;else{stop();$('feedback').textContent='Exercise complete. Nice work.';return}}draw();if(seq[idx]?.midi!=null&&$('guide').checked)playNote(seq[idx].midi,.45)}async function start(){if(active){stop();return}try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});audio();let src=ctx.createMediaStreamSource(stream);analyser=ctx.createAnalyser();analyser.fftSize=2048;src.connect(analyser);buffer=new Float32Array(analyser.fftSize);active=true;$('startBtn').textContent='Stop microphone';started=Date.now();timer=setInterval(()=>{$('duration').textContent=fmt(elapsed+(Date.now()-started)/1000)},500);let count=Number($('count').value);for(let i=count;i>0;i--){if(!active)return;$('feedback').textContent='Count-in · '+i;playNote(60,.12);await new Promise(r=>setTimeout(r,600))}if(!active)return;$('feedback').textContent='Sing or play the highlighted target.';raf=requestAnimationFrame(loop)}catch(e){toast('Microphone unavailable: '+e.message);$('feedback').textContent='Check microphone permission and try again.'}}function stop(){active=false;cancelAnimationFrame(raf);clearInterval(timer);if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}$('startBtn').textContent='Start microphone';if(started)elapsed+=(Date.now()-started)/1000;started=0}function fmt(s){s=Math.floor(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}function playback(){clearTimeout(playTimer);let i=0,bpm=104*Number($('tempo').value)/100;function next(){if(i>=seq.length){if($('loop').checked)i=0;else return}idx=i;let n=seq[i];if(n.midi!=null&&$('guide').checked)playNote(n.midi,n.dur*60/bpm*.8);draw();playTimer=setTimeout(next,n.dur*60/bpm*1000);i++}next()}function importXML(text){let doc=new DOMParser().parseFromString(text,'application/xml');if(doc.querySelector('parsererror'))throw Error('Invalid MusicXML');let notes=[],divs=1;doc.querySelectorAll('part').forEach(part=>{let last=0;part.querySelectorAll('measure').forEach(measure=>{divs=Number(measure.querySelector('divisions')?.textContent||divs);measure.querySelectorAll('note').forEach(n=>{if(n.querySelector('rest'))return;let step=n.querySelector('pitch step')?.textContent,oct=Number(n.querySelector('pitch octave')?.textContent),alter=Number(n.querySelector('pitch alter')?.textContent||0),dur=Number(n.querySelector('duration')?.textContent||divs);if(step&&Number.isFinite(oct)){let s=step+(alter===1?'#':alter===-1?'b':alter===2?'##':alter===-2?'bb':'')+oct;notes.push({midi:noteMidi(s),dur:Math.max(.25,dur/divs)})}})})});return notes}function importMIDI(buf){let data=new Uint8Array(buf),v=new DataView(buf),p=0;function u32(){let x=v.getUint32(p);p+=4;return x}function u16(){let x=v.getUint16(p);p+=2;return x}function vlq(){let x=0,b;do{b=data[p++];x=(x<<7)|(b&127)}while(b&128);return x}if(String.fromCharCode(...data.slice(0,4))!=='MThd')throw Error('Not MIDI');p=4;let header=u32(),format=u16(),tracks=u16(),division=u16();p=8+header;if(division&32768)throw Error('SMPTE MIDI not supported');let all=[];for(let t=0;t<tracks;t++){if(String.fromCharCode(...data.slice(p,p+4))!=='MTrk')break;p+=4;let len=u32(),end=p+len,tick=0,running=0,ev=[];while(p<end){tick+=vlq();let st=data[p];if(st<128)st=running;else{p++;running=st}if(st===255){p++;p+=vlq();continue}if(st===240||st===247){p+=vlq();continue}let cmd=st&240,a=data[p++],b=(cmd===192||cmd===208)?0:data[p++];if(cmd===144&&b>0)ev.push({tick,a,on:true});else if(cmd===128||(cmd===144&&b===0))ev.push({tick,a,on:false})}p=end;let activeNotes={};ev.forEach(e=>{if(e.on){activeNotes[e.a]=e.tick}else if(activeNotes[e.a]!=null){all.push({start:activeNotes[e.a],midi:e.a,dur:Math.max(1,e.tick-activeNotes[e.a])/division});delete activeNotes[e.a]}})}return all.sort((a,b)=>a.start-b.start).map(({midi,dur})=>({midi,dur})).slice(0,800)}
-$('preset').onchange=()=>loadPreset();$('customBtn').onclick=()=>$('customBox').classList.toggle('hide');$('loadCustom').onclick=()=>{try{load($('customNotes').value);toast('Custom exercise loaded')}catch(e){toast(e.message)}};$('playBtn').onclick=playback;$('startBtn').onclick=start;$('tempo').oninput=()=>$('tempoText').textContent=Math.round(104*Number($('tempo').value)/100)+' BPM';$('octDown').onclick=()=>{octBase=Math.max(2,octBase-1);drawKeyboard()};$('octUp').onclick=()=>{octBase=Math.min(5,octBase+1);drawKeyboard()};$('collapseKeys').onclick=()=>{$('keyboardWrap').classList.toggle('collapsed');$('collapseKeys').textContent=$('keyboardWrap').classList.contains('collapsed')?'Show':'Hide'};$('sustain').onclick=()=>{sustain=!sustain;$('sustain').textContent=sustain?'Sustain on':'Sustain'};$('hints').onchange=drawKeyboard;$('themeBtn').onclick=()=>{let light=document.body.classList.toggle('light');if(light){document.documentElement.style.setProperty('--bg','#e9eef7');document.documentElement.style.setProperty('--panel','#fff');document.documentElement.style.setProperty('--panel2','#f4f7fc');document.documentElement.style.setProperty('--ink','#172033');document.documentElement.style.setProperty('--muted','#647087');document.documentElement.style.setProperty('--line','#d5deeb');document.documentElement.style.setProperty('--shadow','0 10px 28px #13204415');$('themeBtn').textContent='Dark mode'}else{location.reload()}};$('practiceTab').onclick=()=>{mode='practice';$('practicePanel').classList.remove('hide');$('scorePanel').classList.remove('hide');$('practiceTab').classList.add('active');$('tunerTab').classList.remove('active')};$('tunerTab').onclick=()=>{mode='tuner';$('practicePanel').classList.add('hide');$('scorePanel').classList.add('hide');$('tunerTab').classList.add('active');$('practiceTab').classList.remove('active');$('target').textContent='—'};$('resetStats').onclick=()=>{frames=hits=devSum=0;trace=[];elapsed=0;$('frames').textContent='0';$('accuracy').textContent='0%';$('mean').textContent='—';$('duration').textContent='0:00';draw()};$('clearTrace').onclick=()=>{trace=[];draw()};$('resetSeq').onclick=()=>{idx=0;trace=[];draw()};$('export').onclick=()=>{let csv='samples,in_tune_percent,mean_deviation_cents,practice_seconds\\n'+frames+','+Math.round(hits/Math.max(1,frames)*100)+','+Math.round(devSum/Math.max(1,frames))+','+Math.floor(elapsed);let blob=new Blob([csv],{type:'text/csv'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='pitch-coach-session.csv';a.click()};$('transposeUp').onclick=()=>{seq=seq.map(n=>({...n,midi:n.midi==null?null:n.midi+1}));draw()};$('transposeDown').onclick=()=>{seq=seq.map(n=>({...n,midi:n.midi==null?null:n.midi-1}));draw()};$('xmlFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let notes=importXML(await f.text());if(!notes.length)throw Error('No pitched notes found');seq=notes;idx=0;draw();$('importStatus').textContent='Imported '+f.name+' · '+notes.length+' notes'}catch(err){$('importStatus').textContent=err.message}};$('midiFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let notes=importMIDI(await f.arrayBuffer());if(!notes.length)throw Error('No pitched notes found');seq=notes;idx=0;draw();$('importStatus').textContent='Imported '+f.name+' · '+notes.length+' notes'}catch(err){$('importStatus').textContent=err.message}};$('audioFile').onchange=e=>{let f=e.target.files[0];if(!f)return;$('audioPlayer').src=URL.createObjectURL(f);$('audioPlayer').classList.remove('hide');$('importStatus').textContent='Audio loaded for playback. Audio is not yet converted into target pitches.'};window.addEventListener('resize',draw);window.addEventListener('keydown',e=>{if(e.repeat||['INPUT','SELECT','TEXTAREA'].includes(document.activeElement.tagName))return;let keys='zxcvbnm,asdfghjklqwertyu';let pos=keys.indexOf(e.key.toLowerCase());if(pos>=0)pianoKey(48+pos)});loadPreset('ode');drawKeyboard();draw();
+(function(){
+"use strict";
+var $ = function(id){ return document.getElementById(id); };
+
+/* ---------- state ---------- */
+var seq = [], idx = 0, octBase = 3, sustain = false, mode = "practice";
+var active = false, actx = null, stream = null, analyser = null, buffer = null, raf = 0;
+var trace = [], detected = null, conf = 0;
+var frames = 0, hits = 0, devSum = 0, startedAt = 0, elapsed = 0, timer = null;
+var stepStable = 0, playTimer = null, playing = false, frameCount = 0;
+var light = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
+
+var PC = {C:0, D:2, E:4, F:5, G:7, A:9, B:11};
+var NAMES = ["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
+
+function a4(){ var v = Number($("a4").value); return isFinite(v) && v > 0 ? v : 440; }
+function midiHz(m){ return a4() * Math.pow(2, (m - 69) / 12); }
+function midiName(m){ return NAMES[((m % 12) + 12) % 12] + (Math.floor(m / 12) - 1); }
+function noteMidi(s){
+  var m = /^([A-G])([#b]?)(-?\d+)$/.exec(s);
+  if(!m) throw new Error("Invalid note: " + s);
+  return 12 * (Number(m[3]) + 1) + PC[m[1]] + (m[2] === "#" ? 1 : m[2] === "b" ? -1 : 0);
+}
+var toastTimer = 0;
+function toast(msg){
+  var t = $("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2600);
+}
+
+/* ---------- theme ---------- */
+function applyTheme(){
+  if(light){ document.documentElement.setAttribute("data-theme","light"); $("themeBtn").textContent = "Dark mode"; }
+  else { document.documentElement.removeAttribute("data-theme"); $("themeBtn").textContent = "Light mode"; }
+  draw();
+}
+$("themeBtn").addEventListener("click", function(){ light = !light; applyTheme(); });
+
+/* ---------- exercises ---------- */
+var PRESETS = {
+  ode: "E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 E4:2 D4:2",
+  scale: "C4 D4 E4 F4 G4 A4 B4 C5 B4 A4 G4 F4 E4 D4 C4",
+  warm: "C4 D4 E4 D4 C4 R C4 D4 E4 F4 G4",
+  triad: "C4 E4 G4 C5 G4 E4 C4",
+  jump: "C4 G4 C5 G4 C4 R G3 G4 G5",
+  chromatic: "C4 C#4 D4 D#4 E4 F4 F#4 G4 G#4 A4 A#4 B4 C5"
+};
+function parseSeq(raw){
+  var toks = raw.trim().split(/[\s,]+/).filter(Boolean);
+  return toks.map(function(t){
+    var parts = t.split(":");
+    var name = parts[0], dur = Math.max(0.25, Number(parts[1] || 1));
+    if(name.toUpperCase() === "R") return { midi: null, dur: dur };
+    return { midi: noteMidi(name), dur: dur };
+  });
+}
+function load(raw){
+  var notes = parseSeq(raw);
+  if(!notes.length) throw new Error("Enter at least one note.");
+  seq = notes; idx = 0; trace = []; stepStable = 0;
+  draw(); listNotes(); updateTarget();
+}
+function loadPreset(){
+  var v = $("preset").value;
+  load(PRESETS[v]);
+  $("songLabel").textContent = $("preset").selectedOptions[0].textContent;
+}
+function listNotes(){
+  var el = $("noteList"); el.innerHTML = "";
+  seq.forEach(function(n, i){
+    var row = document.createElement("button");
+    row.type = "button"; row.className = "historyrow";
+    var left = document.createElement("span");
+    left.textContent = (i + 1) + ". " + (n.midi == null ? "Rest" : midiName(n.midi));
+    var right = document.createElement("span");
+    right.textContent = n.dur + (n.dur === 1 ? " beat" : " beats");
+    if(i === idx){ var c = document.createElement("span"); c.className = "cur"; c.textContent = " • Current"; right.appendChild(c); }
+    row.appendChild(left); row.appendChild(right);
+    row.addEventListener("click", function(){
+      idx = i; stepStable = 0; draw(); listNotes(); updateTarget();
+      if(n.midi != null && $("guide").checked) playNote(n.midi, 0.5);
+    });
+    el.appendChild(row);
+  });
+  $("progress").textContent = Math.min(idx + 1, seq.length) + " / " + seq.length;
+}
+function updateTarget(){
+  var t = (mode === "practice") ? (seq[idx] ? seq[idx].midi : null) : null;
+  $("target").textContent = t == null ? "—" : midiName(t);
+}
+
+/* ---------- pitch timeline canvas ---------- */
+function noteLayout(){
+  var total = 0, i;
+  for(i = 0; i < seq.length; i++) total += seq[i].dur || 1;
+  total = Math.max(1, total);
+  var out = [], acc = 0;
+  for(i = 0; i < seq.length; i++){
+    var d = seq[i].dur || 1;
+    out.push({ x0: acc / total, x1: (acc + d) / total });
+    acc += d;
+  }
+  return out;
+}
+function cssVar(name){ return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+function draw(){
+  var c = $("score"); if(!c) return;
+  var r = c.getBoundingClientRect(); if(r.width === 0) return;
+  var d = Math.min(2, window.devicePixelRatio || 1);
+  c.width = Math.round(r.width * d); c.height = Math.round(r.height * d);
+  var g = c.getContext("2d"); g.setTransform(d, 0, 0, d, 0, 0);
+  var w = r.width, h = r.height;
+  g.fillStyle = cssVar("--canvas") || "#0c1423"; g.fillRect(0, 0, w, h);
+  var notes = seq.filter(function(n){ return n.midi != null; });
+  if(!notes.length) return;
+  var midis = notes.map(function(n){ return n.midi; });
+  var lo = Math.min.apply(null, [48].concat(midis)) - 2;
+  var hi = Math.max.apply(null, [72].concat(midis)) + 2;
+  var span = Math.max(1, hi - lo), top = 24, bottom = h - 26;
+  var yFor = function(m){ return bottom - (m - lo) / span * (bottom - top); };
+  for(var m = lo; m <= hi; m++){
+    var y = yFor(m);
+    g.strokeStyle = (m % 12 === 0) ? "rgba(130,145,170,.35)" : "rgba(130,145,170,.13)";
+    g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke();
+    if(m % 12 === 0){ g.fillStyle = cssVar("--muted"); g.font = "11px system-ui"; g.fillText(midiName(m), 5, y - 3); }
+  }
+  var lay = noteLayout();
+  seq.forEach(function(n, i){
+    if(n.midi == null) return;
+    var y = yFor(n.midi);
+    var x0 = lay[i].x0 * w, x1 = lay[i].x1 * w;
+    g.fillStyle = i === idx ? "#8190ff" : (i < idx ? "#39c99a" : "#586ba8");
+    g.globalAlpha = i === idx ? 1 : 0.72;
+    g.beginPath();
+    if(g.roundRect) g.roundRect(x0 + 3, y - 7, Math.max(4, x1 - x0 - 6), 14, 4); else g.rect(x0 + 3, y - 7, Math.max(4, x1 - x0 - 6), 14);
+    g.fill(); g.globalAlpha = 1;
+  });
+  g.fillStyle = "#ff668b";
+  trace.slice(-220).forEach(function(p){
+    var px = p.x * w, py = yFor(p.m / 100);
+    if(py < 0 || py > h) return;
+    g.beginPath(); g.arc(px, py, 2.3, 0, Math.PI * 2); g.fill();
+  });
+  if(lay[idx]){ g.fillStyle = "#8190ff"; g.fillRect(lay[idx].x0 * w, 0, 2, h); }
+  updateKeys();
+}
+$("score").addEventListener("click", function(e){
+  if(!seq.length) return;
+  var r = $("score").getBoundingClientRect();
+  var frac = (e.clientX - r.left) / r.width, lay = noteLayout(), i = seq.length - 1;
+  for(var k = 0; k < lay.length; k++){ if(frac < lay[k].x1){ i = k; break; } }
+  idx = i; stepStable = 0; draw(); listNotes(); updateTarget();
+  var n = seq[idx];
+  if(n && n.midi != null && $("guide").checked) playNote(n.midi, 0.5);
+});
+
+/* ---------- keyboard ---------- */
+function updateKeys(){
+  var cur = seq[idx] ? seq[idx].midi : null;
+  var keys = document.querySelectorAll("[data-midi]");
+  for(var i = 0; i < keys.length; i++){
+    var m = Number(keys[i].getAttribute("data-midi"));
+    keys[i].classList.toggle("target", cur === m);
+    keys[i].classList.toggle("detect", detected === m);
+  }
+}
+function drawKeyboard(){
+  var el = $("keyboard"); el.innerHTML = "";
+  var start = 12 * (octBase + 1);
+  var whitePitches = [0,2,4,5,7,9,11], whiteM = [], o, p;
+  for(o = 0; o < 2; o++) for(var wi = 0; wi < whitePitches.length; wi++) whiteM.push(start + 12 * o + whitePitches[wi]);
+  whiteM.forEach(function(m){
+    var k = document.createElement("button");
+    k.type = "button"; k.className = "whitekey"; k.setAttribute("data-midi", m);
+    k.textContent = $("hints").checked ? midiName(m) : midiName(m).replace(/\d/, "");
+    k.setAttribute("aria-label", "Play " + midiName(m));
+    k.addEventListener("click", function(){ pianoKey(m); });
+    el.appendChild(k);
+  });
+  var blackOffsets = {1:0, 3:1, 6:3, 8:4, 10:5};
+  var blacks = [];
+  for(o = 0; o < 2; o++) [1,3,6,8,10].forEach(function(bp){ blacks.push(start + 12 * o + bp); });
+  blacks.forEach(function(m){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "blackkey"; b.setAttribute("data-midi", m);
+    b.textContent = $("hints").checked ? midiName(m).replace(/\d/, "") : " ";
+    b.setAttribute("aria-label", "Play " + midiName(m));
+    var pitch = m % 12, oct = Math.floor(m / 12) - 1;
+    var index = (oct - octBase) * 7 + blackOffsets[pitch];
+    var width = 100 / 14;
+    b.style.left = "calc(" + (index * width + width * 0.62) + "% - " + (width * 0.3) + "%)";
+    b.style.width = (width * 0.62) + "%";
+    b.addEventListener("click", function(e){ e.stopPropagation(); pianoKey(m); });
+    el.appendChild(b);
+  });
+  $("keyrange").textContent = "C" + octBase + " – B" + (octBase + 1);
+  updateKeys();
+}
+
+/* ---------- audio out ---------- */
+function ensureCtx(){
+  if(!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+  if(actx.state === "suspended") actx.resume();
+  return actx;
+}
+function playNote(m, dur){
+  dur = dur || 0.45;
+  var c = ensureCtx();
+  var osc = c.createOscillator(), gain = c.createGain();
+  osc.type = "triangle"; osc.frequency.value = midiHz(m);
+  var vol = Number($("vol").value) / 100 * 0.16;
+  var len = Math.max(0.1, dur) * (sustain ? 1.6 : 1);
+  gain.gain.setValueAtTime(vol, c.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.001, c.currentTime + len);
+  osc.connect(gain); gain.connect(c.destination);
+  osc.start(); osc.stop(c.currentTime + len);
+}
+function click(){
+  var c = ensureCtx();
+  var osc = c.createOscillator(), gain = c.createGain();
+  osc.type = "square"; osc.frequency.value = 1900;
+  gain.gain.setValueAtTime(0.05, c.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.05);
+  osc.connect(gain); gain.connect(c.destination);
+  osc.start(); osc.stop(c.currentTime + 0.06);
+}
+var pianoFlashTimer = 0;
+function pianoKey(m){
+  playNote(m, 0.35); detected = m; updateKeys();
+  clearTimeout(pianoFlashTimer);
+  pianoFlashTimer = setTimeout(function(){ if(!active && detected === m){ detected = null; updateKeys(); } }, 700);
+}
+
+/* ---------- pitch detection (YIN-style) ---------- */
+/* Runs on a 2x-decimated copy of the mic buffer with preallocated work
+   arrays: same math, roughly a quarter of the per-frame cost and no
+   per-frame allocations, so the live loop stays smooth on phones. */
+var yinA = null, yinDiff = null, yinCm = null;
+function detectPitch(){
+  var a = buffer, rate = actx.sampleRate;
+  var n2 = Math.floor(a.length / 2), rate2 = rate / 2, j;
+  if(!yinA || yinA.length !== n2) yinA = new Float32Array(n2);
+  for(j = 0; j < n2; j++) yinA[j] = (a[j * 2] + a[j * 2 + 1]) * 0.5;
+  var minLag = Math.floor(rate2 / 850), maxLag = Math.min(Math.floor(rate2 / 65), Math.floor(n2 / 2));
+  if(!yinDiff || yinDiff.length < maxLag + 1){ yinDiff = new Float32Array(maxLag + 1); yinCm = new Float32Array(maxLag + 1); }
+  var diff = yinDiff, cm = yinCm;
+  var rms = 0, i, tau;
+  for(i = 0; i < n2; i++) rms += yinA[i] * yinA[i];
+  rms = Math.sqrt(rms / n2);
+  $("micFill").style.width = Math.min(100, rms * 900) + "%";
+  if(rms < Number($("gate").value) / 1000){ conf = 0; return null; }
+  for(tau = 0; tau <= maxLag; tau++) diff[tau] = 0;
+  for(tau = minLag; tau <= maxLag; tau++){
+    var sum = 0;
+    for(i = 0; i < n2 - tau; i++){ var d = yinA[i] - yinA[i + tau]; sum += d * d; }
+    diff[tau] = sum;
+  }
+  var running = 0;
+  for(var t = 1; t <= maxLag; t++){ running += diff[t]; cm[t] = running ? diff[t] * t / running : 1; }
+  tau = minLag;
+  while(tau < maxLag && cm[tau] > 0.15) tau++;
+  if(tau >= maxLag || cm[tau] > 0.38){ conf = 0; return null; }
+  while(tau + 1 < maxLag && cm[tau + 1] < cm[tau]) tau++;
+  var refined = tau;
+  if(tau > 1 && tau < maxLag){
+    var l = cm[tau - 1], cc = cm[tau], rr = cm[tau + 1], den = l - 2 * cc + rr;
+    if(den) refined = tau + 0.5 * (l - rr) / den;
+  }
+  conf = Math.max(0, 1 - cm[tau]);
+  return rate2 / refined;
+}
+
+function advance(){
+  idx++; stepStable = 0;
+  if(idx >= seq.length){
+    if($("loop").checked){ idx = 0; }
+    else { stopMic(); $("feedback").textContent = "Exercise complete. Nice work."; idx = seq.length - 1; }
+  }
+  draw(); listNotes(); updateTarget();
+  var n = seq[idx];
+  if(n && n.midi != null && $("guide").checked) playNote(n.midi, 0.45);
+}
+
+function loopFn(){
+  if(!active) return;
+  analyser.getFloatTimeDomainData(buffer);
+  var f = detectPitch();
+  var tol = Number($("tol").value);
+  if(f && conf > 0.6){
+    var m = Math.round(69 + 12 * Math.log2(f / a4()));
+    var nearestHz = midiHz(m);
+    var centsNear = 1200 * Math.log2(f / nearestHz);
+    var tgt = (mode === "practice" && seq[idx]) ? seq[idx].midi : null;
+    var dev = (tgt == null) ? centsNear : 1200 * Math.log2(f / midiHz(tgt));
+    detected = m;
+    $("note").textContent = midiName(m);
+    $("note").style.color = Math.abs(dev) <= tol ? "var(--good)" : (dev < 0 ? "var(--flat)" : "var(--warn)");
+    $("hz").textContent = f.toFixed(1) + " Hz";
+    $("confidence").textContent = Math.round(conf * 100) + "%";
+    $("cents").textContent = (dev > 0 ? "+" : "") + Math.round(dev) + "¢";
+    $("target").textContent = tgt == null ? "—" : midiName(tgt);
+    $("needle").style.left = Math.max(2, Math.min(98, 50 + Math.max(-100, Math.min(100, dev)) / 2)) + "%";
+    if(mode === "practice" && tgt != null){
+      var good = Math.abs(dev) <= tol && (!$("exact").checked || m === tgt);
+      frames++; devSum += Math.abs(dev); if(good) hits++;
+      $("frames").textContent = frames;
+      $("accuracy").textContent = Math.round(hits / Math.max(1, frames) * 100) + "%";
+      $("mean").textContent = Math.round(devSum / Math.max(1, frames)) + "¢";
+      var layNow = noteLayout()[idx];
+      trace.push({ x: layNow ? (layNow.x0 + layNow.x1) / 2 : 0, m: m * 100 + centsNear });
+      if(trace.length > 500) trace.shift();
+      if(good){
+        stepStable++;
+        $("feedback").textContent = "In tune · hold steady";
+        if($("step").checked && stepStable > 8) advance();
+      } else {
+        stepStable = 0;
+        $("feedback").textContent = dev < 0 ? "A little flat — nudge it up." : "A little sharp — ease it down.";
+      }
+    } else {
+      $("feedback").textContent = Math.abs(centsNear) <= tol ? "In tune." : (centsNear < 0 ? "Flat of " + midiName(m) + "." : "Sharp of " + midiName(m) + ".");
+    }
+  } else {
+    $("note").textContent = "—"; $("note").style.color = "var(--ink)";
+    $("hz").textContent = "— Hz"; $("confidence").textContent = "—"; $("cents").textContent = "—";
+    detected = null; stepStable = 0;
+    $("feedback").textContent = "Listening… sing or play a steady note.";
+  }
+  frameCount++;
+  if(frameCount % 2 === 0) draw(); else updateKeys();
+  raf = requestAnimationFrame(loopFn);
+}
+
+/* ---------- mic start / stop ---------- */
+function fmt(s){ s = Math.floor(s); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
+function stopMic(){
+  active = false; cancelAnimationFrame(raf); clearInterval(timer);
+  if(stream){ stream.getTracks().forEach(function(t){ t.stop(); }); stream = null; }
+  $("startBtn").textContent = "Start microphone";
+  if(startedAt) elapsed += (Date.now() - startedAt) / 1000;
+  startedAt = 0;
+}
+async function startMic(){
+  if(active){ stopMic(); $("feedback").textContent = "Microphone stopped."; return; }
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+    toast("This browser doesn't expose a microphone here."); return;
+  }
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+  } catch(e){
+    toast("Microphone unavailable: " + e.message);
+    $("feedback").textContent = "Check microphone permission and try again.";
+    return;
+  }
+  var c = ensureCtx();
+  var src = c.createMediaStreamSource(stream);
+  analyser = c.createAnalyser(); analyser.fftSize = 2048;
+  src.connect(analyser);
+  buffer = new Float32Array(analyser.fftSize);
+  active = true;
+  $("startBtn").textContent = "Stop microphone";
+  startedAt = Date.now();
+  timer = setInterval(function(){ $("duration").textContent = fmt(elapsed + (Date.now() - startedAt) / 1000); }, 500);
+  var bpm = Number($("tempo").value), beatMs = 60000 / bpm;
+  var count = Number($("count").value);
+  for(var i = count; i > 0; i--){
+    if(!active) return;
+    $("feedback").textContent = "Count-in · " + i;
+    if($("metro").checked) click();
+    await new Promise(function(r){ setTimeout(r, beatMs); });
+  }
+  if(!active) return;
+  $("feedback").textContent = mode === "tuner" ? "Tuner listening — play any note." : "Sing or play the highlighted target.";
+  raf = requestAnimationFrame(loopFn);
+}
+
+/* ---------- reference playback ---------- */
+function playback(){
+  if(playing){ clearTimeout(playTimer); playing = false; $("playBtn").textContent = "▶ Reference"; return; }
+  if(!seq.length) return;
+  playing = true; $("playBtn").textContent = "■ Stop";
+  var i = 0, bpm = Number($("tempo").value);
+  (function next(){
+    if(!playing) return;
+    if(i >= seq.length){
+      if($("loop").checked){ i = 0; }
+      else { playing = false; $("playBtn").textContent = "▶ Reference"; return; }
+    }
+    idx = i;
+    var n = seq[i], beatSec = 60 / bpm;
+    if($("metro").checked) click();
+    if(n.midi != null && $("guide").checked) playNote(n.midi, n.dur * beatSec * 0.85);
+    draw(); listNotes(); updateTarget();
+    playTimer = setTimeout(next, n.dur * beatSec * 1000);
+    i++;
+  })();
+}
+
+/* ---------- imports ---------- */
+function importXML(text){
+  var doc = new DOMParser().parseFromString(text, "application/xml");
+  if(doc.querySelector("parsererror")) throw new Error("That file isn't valid MusicXML.");
+  var notes = [], divs = 1;
+  var parts = doc.querySelectorAll("part");
+  var part = parts[0]; // first part only — one practice line at a time
+  if(!part) throw new Error("No part found in that file.");
+  part.querySelectorAll("measure").forEach(function(measure){
+    var dv = measure.querySelector("divisions");
+    if(dv) divs = Number(dv.textContent) || divs;
+    var chordPrev = null;
+    measure.querySelectorAll("note").forEach(function(n){
+      if(n.querySelector("rest")){
+        var restDurEl = n.querySelector("duration");
+        var restDur = restDurEl ? Number(restDurEl.textContent) || divs : divs;
+        notes.push({ midi: null, dur: Math.max(0.25, restDur / divs) });
+        chordPrev = null; return;
+      }
+      if(n.querySelector("chord")) return; // keep top line of chords simple: skip chord tones after first
+      var stepEl = n.querySelector("pitch step"), octEl = n.querySelector("pitch octave");
+      if(!stepEl || !octEl) return;
+      var alterEl = n.querySelector("pitch alter");
+      var alter = alterEl ? Number(alterEl.textContent) || 0 : 0;
+      var durEl = n.querySelector("duration");
+      var dur = durEl ? Number(durEl.textContent) || divs : divs;
+      var midi = 12 * (Number(octEl.textContent) + 1) + PC[stepEl.textContent] + alter;
+      notes.push({ midi: midi, dur: Math.max(0.25, dur / divs) });
+      chordPrev = midi;
+    });
+  });
+  return notes.slice(0, 800);
+}
+function importMIDI(buf){
+  var data = new Uint8Array(buf), v = new DataView(buf), p = 0;
+  function u32(){ var x = v.getUint32(p); p += 4; return x; }
+  function u16(){ var x = v.getUint16(p); p += 2; return x; }
+  function vlq(){ var x = 0, b; do { b = data[p++]; x = (x << 7) | (b & 127); } while(b & 128); return x; }
+  if(String.fromCharCode(data[0], data[1], data[2], data[3]) !== "MThd") throw new Error("That isn't a MIDI file.");
+  p = 4; var headerLen = u32(); u16(); var tracks = u16(), division = u16();
+  p = 8 + headerLen;
+  if(division & 32768) throw new Error("SMPTE-time MIDI isn't supported — export as PPQ instead.");
+  var all = [];
+  for(var t = 0; t < tracks; t++){
+    if(p + 8 > data.length) break;
+    if(String.fromCharCode(data[p], data[p+1], data[p+2], data[p+3]) !== "MTrk") break;
+    p += 4; var len = u32(), end = p + len, tick = 0, running = 0, ev = [];
+    while(p < end){
+      tick += vlq();
+      var st = data[p];
+      if(st < 128){ st = running; } else { p++; running = st; }
+      if(st === 255){ p++; var ml = vlq(); p += ml; continue; }
+      if(st === 240 || st === 247){ var sl = vlq(); p += sl; continue; }
+      var cmd = st & 240, a = data[p++];
+      var b = (cmd === 192 || cmd === 208) ? 0 : data[p++];
+      if(cmd === 144 && b > 0) ev.push({ tick: tick, note: a, on: true });
+      else if(cmd === 128 || (cmd === 144 && b === 0)) ev.push({ tick: tick, note: a, on: false });
+    }
+    p = end;
+    var openNotes = {};
+    ev.forEach(function(e){
+      if(e.on){ openNotes[e.note] = e.tick; }
+      else if(openNotes[e.note] != null){
+        all.push({ start: openNotes[e.note], midi: e.note, dur: Math.max(1, e.tick - openNotes[e.note]) / division });
+        delete openNotes[e.note];
+      }
+    });
+  }
+  return all.sort(function(x, y){ return x.start - y.start; })
+            .map(function(n){ return { midi: n.midi, dur: Math.max(0.25, n.dur) }; })
+            .slice(0, 800);
+}
+
+/* ---------- GitHub export ---------- */
+function download(name, text, type){
+  var blob = new Blob([text], { type: type || "text/plain;charset=utf-8" });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 400);
+}
+var README = [
+  "# Pitch Coach Studio",
+  "",
+  "A single-file pitch trainer for singers and instrumentalists: live microphone",
+  "pitch detection, a practice timeline, a reference keyboard, and MusicXML / MIDI import.",
+  "",
+  "## Run it",
+  "",
+  "Open `index.html` in any modern browser — no build step, no dependencies, no server.",
+  "Microphone pitch detection needs a secure context (https or localhost), which",
+  "GitHub Pages provides automatically.",
+  "",
+  "## Publish on GitHub Pages",
+  "",
+  "1. Push `index.html` (and this README) to a GitHub repo.",
+  "2. Repo **Settings → Pages** → deploy from the `main` branch.",
+  "3. Your app is live at `https://YOUR-USERNAME.github.io/pitch-coach-studio/`.",
+  "",
+  "## Features",
+  "",
+  "- Practice presets, custom note entry, transpose, loop, count-in and metronome click",
+  "- Tuner mode with cents deviation, confidence and needle meter",
+  "- MusicXML and MIDI import as the practice target; audio import for playback alongside",
+  "- Session statistics with CSV export",
+  "- Reference keyboard (two octaves, octave shift, sustain, key hints)",
+  "- Light and dark themes; all pitch analysis runs locally in the browser",
+  ""
+].join("\n");
+var GIT_CMDS = [
+  "git init",
+  "git add index.html README.md",
+  "git commit -m \"Pitch Coach Studio\"",
+  "git branch -M main",
+  "git remote add origin https://github.com/YOUR-USERNAME/pitch-coach-studio.git",
+  "git push -u origin main"
+].join("\n");
+
+/* ---------- wiring ---------- */
+$("preset").addEventListener("change", loadPreset);
+$("customBtn").addEventListener("click", function(){ $("customBox").classList.toggle("hide"); });
+$("loadCustom").addEventListener("click", function(){
+  try { load($("customNotes").value); $("songLabel").textContent = "Custom exercise"; toast("Custom exercise loaded."); }
+  catch(e){ toast(e.message); }
+});
+$("playBtn").addEventListener("click", playback);
+$("startBtn").addEventListener("click", startMic);
+$("tempo").addEventListener("input", function(){ $("tempoText").textContent = $("tempo").value + " BPM"; });
+$("a4").addEventListener("change", draw);
+$("octDown").addEventListener("click", function(){ octBase = Math.max(1, octBase - 1); drawKeyboard(); });
+$("octUp").addEventListener("click", function(){ octBase = Math.min(6, octBase + 1); drawKeyboard(); });
+$("collapseKeys").addEventListener("click", function(){
+  var w = $("keyboardWrap"), hidden = w.classList.toggle("hide");
+  $("collapseKeys").textContent = hidden ? "Show" : "Hide";
+});
+$("sustain").addEventListener("click", function(){
+  sustain = !sustain;
+  $("sustain").textContent = sustain ? "Sustain on" : "Sustain";
+  $("sustain").setAttribute("aria-pressed", sustain ? "true" : "false");
+});
+$("hints").addEventListener("change", drawKeyboard);
+$("practiceTab").addEventListener("click", function(){
+  mode = "practice";
+  $("practicePanel").classList.remove("hide"); $("scorePanel").classList.remove("hide");
+  $("practiceTab").classList.add("active"); $("practiceTab").setAttribute("aria-selected","true");
+  $("tunerTab").classList.remove("active"); $("tunerTab").setAttribute("aria-selected","false");
+  updateTarget();
+  if(window.requestAnimationFrame) requestAnimationFrame(draw); else draw();
+});
+$("tunerTab").addEventListener("click", function(){
+  mode = "tuner";
+  $("practicePanel").classList.add("hide"); $("scorePanel").classList.add("hide");
+  $("tunerTab").classList.add("active"); $("tunerTab").setAttribute("aria-selected","true");
+  $("practiceTab").classList.remove("active"); $("practiceTab").setAttribute("aria-selected","false");
+  updateTarget();
+});
+$("resetStats").addEventListener("click", function(){
+  frames = 0; hits = 0; devSum = 0; trace = []; elapsed = 0;
+  $("frames").textContent = "0"; $("accuracy").textContent = "0%"; $("mean").textContent = "—"; $("duration").textContent = "0:00";
+  draw(); toast("Session statistics reset.");
+});
+$("clearTrace").addEventListener("click", function(){ trace = []; draw(); });
+$("resetSeq").addEventListener("click", function(){ idx = 0; trace = []; stepStable = 0; draw(); listNotes(); updateTarget(); });
+$("exportCsv").addEventListener("click", function(){
+  var csv = "samples,in_tune_percent,mean_deviation_cents,practice_seconds\n" +
+    frames + "," + Math.round(hits / Math.max(1, frames) * 100) + "," +
+    Math.round(devSum / Math.max(1, frames)) + "," + Math.floor(elapsed + (startedAt ? (Date.now() - startedAt) / 1000 : 0));
+  download("pitch-coach-session.csv", csv, "text/csv");
+});
+$("transposeUp").addEventListener("click", function(){
+  seq = seq.map(function(n){ return { midi: n.midi == null ? null : n.midi + 1, dur: n.dur }; }); draw(); listNotes(); updateTarget();
+});
+$("transposeDown").addEventListener("click", function(){
+  seq = seq.map(function(n){ return { midi: n.midi == null ? null : n.midi - 1, dur: n.dur }; }); draw(); listNotes(); updateTarget();
+});
+$("xmlFile").addEventListener("change", async function(e){
+  var f = e.target.files[0]; if(!f) return;
+  try {
+    var notes = importXML(await f.text());
+    if(!notes.length) throw new Error("No pitched notes found in that file.");
+    seq = notes; idx = 0; trace = [];
+    $("songLabel").textContent = f.name;
+    draw(); listNotes(); updateTarget();
+    $("importStatus").textContent = "Imported " + f.name + " · " + notes.length + " notes — now your practice target.";
+  } catch(err){ $("importStatus").textContent = err.message; }
+  e.target.value = "";
+});
+$("midiFile").addEventListener("change", async function(e){
+  var f = e.target.files[0]; if(!f) return;
+  try {
+    var notes = importMIDI(await f.arrayBuffer());
+    if(!notes.length) throw new Error("No pitched notes found in that file.");
+    seq = notes; idx = 0; trace = [];
+    $("songLabel").textContent = f.name;
+    draw(); listNotes(); updateTarget();
+    $("importStatus").textContent = "Imported " + f.name + " · " + notes.length + " notes — now your practice target.";
+  } catch(err){ $("importStatus").textContent = err.message; }
+  e.target.value = "";
+});
+$("audioFile").addEventListener("change", function(e){
+  var f = e.target.files[0]; if(!f) return;
+  $("audioPlayer").src = URL.createObjectURL(f);
+  $("audioPlayer").classList.remove("hide");
+  $("importStatus").textContent = "Audio loaded for playback alongside your practice. It isn't converted into target pitches.";
+});
+$("dlApp").addEventListener("click", function(){
+  var html = "<!doctype html>\n" + document.documentElement.outerHTML;
+  download("index.html", html, "text/html;charset=utf-8");
+  toast("index.html downloaded — ready to push to GitHub.");
+});
+$("dlReadme").addEventListener("click", function(){ download("README.md", README, "text/markdown;charset=utf-8"); });
+$("copyGit").addEventListener("click", function(){
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(GIT_CMDS).then(function(){ toast("Git commands copied."); }, function(){ toast("Copy failed — the commands are in the box below."); });
+  } else { toast("The commands are in the box below — copy them from there."); }
+});
+window.addEventListener("resize", draw);
+window.addEventListener("keydown", function(e){
+  if(e.repeat) return;
+  var tag = document.activeElement && document.activeElement.tagName;
+  if(tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;
+  var keys = "zsxdcvgbhnjm,l.;/q2w3er5t6y7u";
+  var pos = keys.indexOf(e.key.toLowerCase());
+  if(pos >= 0) pianoKey(48 + pos);
+});
+
+/* ---------- init ---------- */
+if(light) document.documentElement.setAttribute("data-theme", "light");
+$("themeBtn").textContent = light ? "Dark mode" : "Light mode";
+function renderAll(){
+  try { drawKeyboard(); } catch(e){ /* retried by the self-check below */ }
+  try { listNotes(); } catch(e){ /* retried by the self-check below */ }
+  try { draw(); } catch(e){ /* retried by the self-check below */ }
+  try { updateTarget(); } catch(e){ /* retried by the self-check below */ }
+}
+try { loadPreset(); } catch(e){ /* the self-check below retries */ }
+renderAll();
+/* Self-check: the first paint runs before some phone webviews have finished
+   laying out (canvas width still 0) and any single hiccup used to leave the
+   timeline, keyboard, and exercise list blank for the whole session — the
+   failure in the bug report. Rebuild whatever is still empty until the
+   studio is whole: on the next frame, on window load, on a timer, and
+   whenever the timeline's size changes. */
+function selfCheck(){
+  if(!seq.length){ try { loadPreset(); } catch(e){ /* keep the shell usable */ } }
+  if(!$("keyboard").children.length){ try { drawKeyboard(); } catch(e){} }
+  if(seq.length && !$("noteList").children.length){ try { listNotes(); } catch(e){} }
+  try { draw(); } catch(e){}
+  try { updateTarget(); } catch(e){}
+}
+if(window.requestAnimationFrame) requestAnimationFrame(selfCheck);
+window.addEventListener("load", selfCheck);
+setTimeout(selfCheck, 350);
+setTimeout(selfCheck, 1200);
+if(window.ResizeObserver){
+  var lastCanvasW = 0;
+  new ResizeObserver(function(){
+    var wNow = $("score").clientWidth;
+    if(wNow && wNow !== lastCanvasW){ lastCanvasW = wNow; try { draw(); } catch(e){} }
+  }).observe($("score"));
+}
 })();
-</script></body></html>
+</script>
+</body>
+</html>
